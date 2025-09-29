@@ -18,6 +18,26 @@ if [ ! -f .env ]; then
     echo "⚠️  Please update .env with your actual API keys and configuration"
 fi
 
+# Set up Python virtual environment
+echo "🐍 Setting up Python virtual environment..."
+if [ ! -d "venv" ]; then
+    python3 -m venv venv
+    echo "✅ Virtual environment created"
+fi
+
+# Activate virtual environment
+echo "🔧 Activating virtual environment..."
+source venv/bin/activate
+
+# Upgrade pip
+echo "⬆️  Upgrading pip..."
+pip install --upgrade pip
+
+# Install Python dependencies
+echo "📦 Installing Python dependencies..."
+pip install -r requirements.txt
+pip install -r requirements-dev.txt
+
 # Start development services
 echo "🐳 Starting development services with Docker Compose..."
 docker-compose up -d db redis jaeger prometheus
@@ -25,11 +45,6 @@ docker-compose up -d db redis jaeger prometheus
 # Wait for services to be ready
 echo "⏳ Waiting for services to be ready..."
 sleep 10
-
-# Install Python dependencies
-echo "🐍 Installing Python dependencies..."
-pip install -r requirements.txt
-pip install -r requirements-dev.txt
 
 # Install frontend dependencies
 echo "📦 Installing frontend dependencies..."
@@ -40,6 +55,12 @@ cd ..
 # Run database migrations
 echo "🗄️  Running database migrations..."
 python -m alembic upgrade head
+
+# Check if virtual environment is activated
+if [[ "$VIRTUAL_ENV" == "" ]]; then
+    echo "⚠️  Virtual environment not activated. Activating now..."
+    source venv/bin/activate
+fi
 
 # Start the application
 echo "🎯 Starting Manager Assistant Application..."

@@ -38,8 +38,11 @@ clean:
 # Install dependencies
 install:
 	@echo "📦 Installing dependencies..."
-	pip install -r requirements.txt
-	pip install -r requirements-dev.txt
+	@echo "🐍 Setting up Python virtual environment..."
+	python3 -m venv venv
+	@echo "🔧 Activating virtual environment..."
+	@echo "source venv/bin/activate && pip install --upgrade pip && pip install -r requirements.txt && pip install -r requirements-dev.txt" | bash
+	@echo "📦 Installing frontend dependencies..."
 	cd frontend && npm install
 
 # Linting

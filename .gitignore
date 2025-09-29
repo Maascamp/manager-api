@@ -107,6 +107,12 @@ ENV/
 env.bak/
 venv.bak/
 
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+
 # Spyder project settings
 .spyderproject
 .spyproject

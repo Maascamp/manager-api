@@ -74,13 +74,45 @@ The application follows a modular architecture designed for extensibility and se
 
 ### Installation
 
+#### Quick Setup (Recommended)
+```bash
+# Clone the repository
+git clone https://github.com/Maascamp/manager-api.git
+cd manager-api
+
+# Run automated setup
+./setup.sh
+
+# Update configuration
+# Edit .env with your API keys and configuration
+
+# Start development environment
+make dev
+```
+
+#### Manual Setup
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
-   cd mgr-api
+   git clone https://github.com/Maascamp/manager-api.git
+   cd manager-api
    ```
 
-2. **Install dependencies**
+2. **Set up Python virtual environment**
+   ```bash
+   # Create virtual environment
+   python3 -m venv venv
+   
+   # Activate virtual environment
+   # On macOS/Linux:
+   source venv/bin/activate
+   # On Windows:
+   # venv\Scripts\activate
+   
+   # Upgrade pip
+   pip install --upgrade pip
+   ```
+
+3. **Install dependencies**
    ```bash
    # Python backend (required)
    pip install -r requirements.txt
@@ -91,21 +123,21 @@ The application follows a modular architecture designed for extensibility and se
    cd ..
    ```
 
-3. **Configure environment**
+4. **Configure environment**
    ```bash
-   cp .env.example .env
+   cp env.example .env
    # Edit .env with your configuration
    ```
 
-4. **Initialize database**
+5. **Initialize database**
    ```bash
-   python manage.py migrate
+   python -m alembic upgrade head
    ```
 
-5. **Start the application**
+6. **Start the application**
    ```bash
    # Start backend
-   python manage.py runserver
+   python -m uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
    
    # In another terminal, start frontend
    cd frontend
